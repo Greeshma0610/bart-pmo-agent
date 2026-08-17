@@ -36,22 +36,36 @@ python main.py
 
 Open **http://localhost:8000** in your browser.
 
-## Deploy on Render
+## Deploy on Render (free)
 
-This repository includes `render.yaml`, which deploys the FastAPI API and frontend
-as one web service.
+This repo includes `render.yaml` (free plan). API + frontend deploy as one web service.
 
-1. Push this project to a GitHub repository.
-2. In Render, choose **New → Blueprint** and connect that repository.
-3. Select the detected `render.yaml` blueprint and create the service.
-4. After deployment, open the Render URL. Add `?present=1` for the hands-free demo:
-   `https://your-service.onrender.com/?present=1`.
+### A. Put the code on GitHub (once)
 
-The blueprint uses a 1 GB persistent disk at `/var/data`, so the SQLite database
-survives restarts and redeploys. Render persistent disks require a paid instance.
-If you need a free demo instead, remove the `disk`, `DATA_DIR`, and `plan: starter`
-entries from `render.yaml`; the application will still work, but its data may reset
-when Render restarts the service.
+In PowerShell from this folder:
+
+```powershell
+cd C:\Users\Greeshma\Downloads\bart-pmo-agent
+& "$env:ProgramFiles\GitHub CLI\gh.exe" auth login
+& "$env:ProgramFiles\GitHub CLI\gh.exe" repo create bart-pmo-agent --public --source=. --remote=origin --push
+```
+
+Follow the browser prompts for `auth login`, then the repo URL will print.
+
+### B. Deploy on Render
+
+1. Open [https://dashboard.render.com](https://dashboard.render.com) and sign in (GitHub login is fine).
+2. **New → Blueprint**.
+3. Connect the `bart-pmo-agent` repository.
+4. Apply the blueprint (`render.yaml`) and wait until the service is **Live**.
+5. Open the service URL, e.g. `https://bart-pmo-agent.onrender.com/`  
+   Ask-driven demo: type a question in the Ask box.  
+   Hands-free: add `?present=1`.
+
+**Notes**
+- Free instances sleep after idle; the first open after sleep can take ~30–60 seconds.
+- Free SQLite data may reset when Render restarts the service (fine for the demo).
+- For persistent data later, upgrade to a paid plan and mount a disk at `/var/data` with `DATA_DIR=/var/data`.
 
 ## API endpoints
 
